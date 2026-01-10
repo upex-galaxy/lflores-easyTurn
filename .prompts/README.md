@@ -1,224 +1,366 @@
-# 🤖 AI PROMPTS - Context Engineering para Desarrollo de Software
+# AI PROMPTS - Context Engineering para Desarrollo de Software
 
-Este directorio contiene prompts optimizados para generar documentación de proyecto siguiendo el **AI-Driven Software Project Blueprint**.
+Este directorio contiene prompts optimizados para generar documentación de proyecto siguiendo el **AI-Driven Software Project Blueprint v5.0**.
 
 ---
 
-## 📋 ÍNDICE DE PROMPTS
+## PROMPTS DE SESION (Inicio Rapido)
 
-### **🔹 FASES SINCRÓNICAS** (una sola vez, setup inicial)
+### `us-dev-workflow.md` - Workflow Completo de Desarrollo
 
-#### **Fase 1: Constitution** (Definición del modelo de negocio)
-- `fase-1-constitution/business-model.md` - Generar Business Model Canvas
-- `fase-1-constitution/market-context.md` - Generar análisis de mercado
+**Uso:** Copiar y pegar al inicio de cada sesion de desarrollo de User Stories.
+
+**Que hace:**
+
+1. Diagnostica automaticamente el estado actual de la US
+2. Identifica si falta Shift-Left Testing, Feature Plan, o Story Plan
+3. Ejecuta los 12 pasos del workflow completo
+4. Soporta reanudacion con Resumen de Progreso
+5. Incluye referencias rapidas (MCPs, Jira, Supabase)
+
+**Como usar:**
+
+```markdown
+# En tu chat con la IA, pega:
+
+@.prompts/us-dev-workflow.md
+
+# Y reemplaza los placeholders:
+
+- EPIC-{PROJECT_KEY}-{N} → EPIC-MYM-8 (por ejemplo)
+- STORY-{PROJECT_KEY}-{N} → STORY-MYM-10 (por ejemplo)
+```
+
+---
+
+### `us-qa-workflow.md` - Workflow Completo de QA
+
+**Uso:** Copiar y pegar al inicio de cada sesion de QA para User Stories.
+
+**Que hace:**
+
+1. Guia el proceso completo de QA (Fases 10-12)
+2. Ejecuta exploratory testing con Playwright MCP
+3. Documenta test cases en Jira
+4. Implementa automatizacion con KATA framework
+
+**Como usar:**
+
+```markdown
+# En tu chat con la IA, pega:
+
+@.prompts/us-qa-workflow.md
+
+# Prerequisitos:
+
+- US en estado "Ready For QA"
+- Feature desplegada en staging
+- Acceso a Playwright MCP y Atlassian MCP
+```
+
+---
+
+## INDICE DE PROMPTS
+
+### **FASES SINCRONICAS** (una sola vez, setup inicial)
+
+#### **Fase 1: Constitution** (Definicion del modelo de negocio)
+
+| Archivo                                 | Proposito                     |
+| --------------------------------------- | ----------------------------- |
+| `fase-1-constitution/business-model.md` | Generar Business Model Canvas |
+| `fase-1-constitution/market-context.md` | Generar analisis de mercado   |
 
 #### **Fase 2: Architecture** (Product + Technical specs)
 
 **PRD (Product Requirements Document):**
-- `fase-2-architecture/prd-executive-summary.md` - Problem statement, solution, KPIs
-- `fase-2-architecture/prd-user-personas.md` - Perfiles de usuarios objetivo
-- `fase-2-architecture/prd-mvp-scope.md` - Épicas iniciales y user stories del MVP
-- `fase-2-architecture/prd-user-journeys.md` - Flujos de usuario (happy + edge cases)
+
+| Archivo                                        | Proposito                               |
+| ---------------------------------------------- | --------------------------------------- |
+| `fase-2-architecture/prd-executive-summary.md` | Problem statement, solution, KPIs       |
+| `fase-2-architecture/prd-user-personas.md`     | Perfiles de usuarios objetivo           |
+| `fase-2-architecture/prd-mvp-scope.md`         | Epicas iniciales y user stories del MVP |
+| `fase-2-architecture/prd-user-journeys.md`     | Flujos de usuario (happy + edge cases)  |
 
 **SRS (Software Requirements Specification):**
-- `fase-2-architecture/srs-functional-specs.md` - Requerimientos funcionales
-- `fase-2-architecture/srs-non-functional-specs.md` - Performance, security, scalability
-- `fase-2-architecture/srs-architecture-specs.md` - Arquitectura del sistema
-- `fase-2-architecture/srs-api-contracts.md` - OpenAPI spec de endpoints
+
+| Archivo                                           | Proposito                          |
+| ------------------------------------------------- | ---------------------------------- |
+| `fase-2-architecture/srs-functional-specs.md`     | Requerimientos funcionales         |
+| `fase-2-architecture/srs-non-functional-specs.md` | Performance, security, scalability |
+| `fase-2-architecture/srs-architecture-specs.md`   | Arquitectura del sistema           |
+| `fase-2-architecture/srs-api-contracts.md`        | OpenAPI spec de endpoints          |
+
+#### **Fase 3: Infrastructure** (Setup tecnico base)
+
+| Archivo                                   | Proposito                                       |
+| ----------------------------------------- | ----------------------------------------------- |
+| `fase-3-infrastructure/backend-setup.md`  | DB schemas + API boilerplate + tipos TypeScript |
+| `fase-3-infrastructure/frontend-setup.md` | Design System + proyecto frontend               |
+
+**Orden critico:** Backend → Frontend (tipos generados del backend se importan en frontend)
 
 ---
 
-### **🔹 FASES ASINCRÓNICAS** (iterativas, por sprint/épica)
+### **FASES ASINCRONICAS** (iterativas, por sprint/epica)
 
-#### **Fase 3: Specification** (Product Backlog)
-- `fase-3-specification/pbi-product-backlog.md` - Crear epic-tree, épicas y stories
+#### **Fase 4: Specification** (Product Backlog)
 
-#### **Fase 4: Shift-Left Testing** (QA temprano)
-- `fase-4-shift-left-testing/feature-test-plan.md` - Plan de pruebas a nivel épica
-- `fase-4-shift-left-testing/story-test-cases.md` - Test cases detallados por story
+| Archivo                                       | Proposito                                                          |
+| --------------------------------------------- | ------------------------------------------------------------------ |
+| `fase-4-specification/pbi-product-backlog.md` | Setup inicial: Crear epic-tree, epicas y stories del MVP           |
+| `fase-4-specification/pbi-add-feature.md`     | Agregar features post-MVP (analiza complejidad + crea incremental) |
 
-#### **Fase 5: Planning** (Planificación técnica)
-- `fase-5-planning/feature-implementation-plan.md` - Plan técnico a nivel épica
-- `fase-5-planning/story-implementation-plan.md` - Plan detallado de implementación por story
+#### **Fase 5: Shift-Left Testing** (QA temprano)
 
-#### **Fase 6: Implementation** ❌ NO HAY PROMPTS
-**¿Por qué no hay prompts?**
-- Esta fase usa `.context/guidelines/` como referencia (no genera docs)
-- La IA implementa código siguiendo los implementation plans de Fase 5
-- Lee: `.context/guidelines/implementation-workflow.md`, `code-standards.md`, etc.
+| Archivo                                          | Proposito                       |
+| ------------------------------------------------ | ------------------------------- |
+| `fase-5-shift-left-testing/feature-test-plan.md` | Plan de pruebas a nivel epica   |
+| `fase-5-shift-left-testing/story-test-cases.md`  | Test cases detallados por story |
 
-#### **Fase 7: Code Review** ❌ NO HAY PROMPTS
-**¿Por qué no hay prompts?**
-- Esta fase usa `.context/guidelines/code-standards.md` como referencia
-- El reviewer verifica adherencia a estándares de código
-- NO genera documentación adicional
+#### **Fase 6: Planning** (Planificacion tecnica)
 
-#### **Fase 8: Test Automation Engineering** (Arquitectura de testing)
-- `fase-8-test-automation/test-strategy.md` - Estrategia general de testing del proyecto
-- `fase-8-test-automation/kata-implementation-plan.md` - Plan de implementación de KATA framework
-- `fase-8-test-automation/automation-standards.md` - Estándares de código para tests
+| Archivo                                          | Proposito                                  |
+| ------------------------------------------------ | ------------------------------------------ |
+| `fase-6-planning/feature-implementation-plan.md` | Plan tecnico a nivel epica                 |
+| `fase-6-planning/story-implementation-plan.md`   | Plan detallado de implementacion por story |
+
+#### **Fase 7: Implementation** (Desarrollo + Unit Tests)
+
+| Archivo                                            | Proposito                               |
+| -------------------------------------------------- | --------------------------------------- |
+| `fase-7-implementation/implement-story.md`         | Implementar story desde cero            |
+| `fase-7-implementation/continue-implementation.md` | Continuar story pausada                 |
+| `fase-7-implementation/fix-issues.md`              | Debuggear y corregir errores            |
+| `fase-7-implementation/unit-testing.md`            | Crear unit tests durante implementacion |
+
+**IMPORTANTE:** Unit tests se crean AQUI (Fase 7), NO en fases posteriores.
+
+#### **Fase 8: Code Review** (Revision de codigo)
+
+| Archivo                               | Proposito                       |
+| ------------------------------------- | ------------------------------- |
+| `fase-8-code-review/review-pr.md`     | Revisar Pull Request            |
+| `fase-8-code-review/setup-linting.md` | Configurar linters y formatters |
+
+#### **Fase 9: Deployment Staging** (CI/CD + Deploy a staging)
+
+| Archivo                                           | Proposito                          |
+| ------------------------------------------------- | ---------------------------------- |
+| `fase-9-deployment-staging/ci-cd-setup.md`        | Configurar GitHub Actions workflow |
+| `fase-9-deployment-staging/environment-config.md` | Configurar secrets por ambiente    |
+| `fase-9-deployment-staging/deploy-to-staging.md`  | Deploy automatizado a staging      |
+
+#### **Fase 10: Exploratory Testing** (Testing manual)
+
+| Archivo                                           | Proposito                               |
+| ------------------------------------------------- | --------------------------------------- |
+| `fase-10-exploratory-testing/smoke-test.md`       | Smoke test post-deploy (5-10 min)       |
+| `fase-10-exploratory-testing/exploratory-test.md` | Exploracion profunda con Playwright MCP |
+| `fase-10-exploratory-testing/bug-report.md`       | Reportar bugs encontrados               |
+
+**IMPORTANTE:** Esta fase viene ANTES de Test Automation. No automatices funcionalidad rota.
+
+#### **Fase 11: Test Documentation** (Documentacion de tests)
+
+| Archivo                                             | Proposito                                   |
+| --------------------------------------------------- | ------------------------------------------- |
+| `fase-11-test-documentation/test-analysis.md`       | Analizar candidatos para regression testing |
+| `fase-11-test-documentation/test-prioritization.md` | Priorizar cuales tests documentar           |
+| `fase-11-test-documentation/test-documentation.md`  | Crear Test issues en Jira                   |
+
+**Por que esta fase:** Documentar tests en Jira DESPUES de validacion exploratoria para trazabilidad.
+
+#### **Fase 12: Test Automation** (Integration + E2E - KATA Framework)
+
+| Archivo                                                  | Proposito                                     |
+| -------------------------------------------------------- | --------------------------------------------- |
+| `kata-framework-setup.md`                                | Setup inicial o refactoring de KATA framework |
+| `fase-12-test-automation/automation-e2e-test.md`         | Implementar tests E2E (UI)                    |
+| `fase-12-test-automation/automation-integration-test.md` | Implementar tests de integracion (API)        |
+
+**IMPORTANTE:**
+
+- Esta fase viene DESPUES de Exploratory Testing y Test Documentation
+- Solo automatizar funcionalidad validada manualmente
+- NO crear unit tests aqui (esos van en Fase 7)
+
+#### **Fase 13: Production Deployment** (Deploy a produccion)
+
+| Archivo                                                 | Proposito                       |
+| ------------------------------------------------------- | ------------------------------- |
+| `fase-13-production-deployment/pre-deploy-checklist.md` | Validaciones pre-deploy         |
+| `fase-13-production-deployment/deploy-to-production.md` | Estrategia de deploy a prod     |
+| `fase-13-production-deployment/rollback-plan.md`        | Plan de contingencia y rollback |
+
+#### **Fase 14: Shift-Right Testing** (Monitoring + Observabilidad)
+
+| Archivo                                            | Proposito                          |
+| -------------------------------------------------- | ---------------------------------- |
+| `fase-14-shift-right-testing/monitoring-setup.md`  | Configurar Sentry/DataDog/logs     |
+| `fase-14-shift-right-testing/smoke-tests.md`       | Tests post-deploy automatizados    |
+| `fase-14-shift-right-testing/incident-response.md` | Playbook de respuesta a incidentes |
 
 ---
 
-## 🎯 CÓMO USAR ESTOS PROMPTS
+### **PROMPTS STANDALONE** (Utilidades)
+
+| Archivo                   | Proposito                                     |
+| ------------------------- | --------------------------------------------- |
+| `git-flow.md`             | Estrategia de branching y git workflow        |
+| `git-conflict-fix.md`     | Resolver conflictos de merge                  |
+| `us-dev-workflow.md`      | Workflow completo de desarrollo (Fases 6-9)   |
+| `us-qa-workflow.md`       | Workflow completo de QA (Fases 10-12)         |
+| `kata-framework-setup.md` | Setup inicial o refactoring de KATA framework |
+
+---
+
+## COMO USAR ESTOS PROMPTS
 
 ### **Instrucciones Generales**
 
-1. **Abrir el archivo del prompt** correspondiente a la fase en la que estás
+1. **Abrir el archivo del prompt** correspondiente a la fase en la que estas
 2. **Copiar TODO el contenido** del archivo (Ctrl+A → Ctrl+C)
-3. **Pegar en tu chat con la IA** (Claude, ChatGPT, etc.)
-4. **Reemplazar los placeholders** con tu información específica:
+3. **Pegar en tu chat con la IA** (Claude, Cursor, etc.)
+4. **Reemplazar los placeholders** con tu informacion especifica:
    - `[usar archivo.md]` → Pega el contenido del archivo referenciado
-   - `[industria/vertical]` → Especifica tu industria
-   - `[proyecto]` → Nombre de tu proyecto
+   - `{PROJECT_KEY}` → Codigo del proyecto en Jira (ej: MYM, UPEX)
+   - `{N}` → Numero de issue en Jira (ej: 13, 456)
+   - `{nombre}` → Nombre descriptivo en kebab-case
 5. **Ejecutar el prompt**
 6. **Copiar la respuesta de la IA** al archivo destino en `.context/`
 
 ---
 
-### **Workflow Secuencial**
+### **Workflow Secuencial Recomendado**
 
-#### **🔹 FASES SINCRÓNICAS** (una sola vez)
+#### **FASES SINCRONICAS** (una sola vez)
 
-#### **Paso 1: Fase 1 - Constitution**
+```
+Fase 1 (Constitution)
+    ↓
+Fase 2 (Architecture: PRD → SRS)
+    ↓
+Fase 3 (Infrastructure: Backend → Frontend)
+```
 
-1. Usa `business-model.md` → Genera `.context/idea/business-model.md`
-2. Usa `market-context.md` (pega el business-model.md previo) → Genera `.context/idea/market-context.md`
+#### **FASES ASINCRONICAS** (iterativas por sprint)
 
-#### **Paso 2: Fase 2 - Architecture (PRD)**
-
-1. Usa `prd-executive-summary.md` → Genera `.context/PRD/executive-summary.md`
-2. Usa `prd-user-personas.md` → Genera `.context/PRD/user-personas.md`
-3. Usa `prd-mvp-scope.md` → Genera `.context/PRD/mvp-scope.md`
-4. Usa `prd-user-journeys.md` → Genera `.context/PRD/user-journeys.md`
-
-#### **Paso 3: Fase 2 - Architecture (SRS)**
-
-1. Usa `srs-functional-specs.md` → Genera `.context/SRS/functional-specs.md`
-2. Usa `srs-non-functional-specs.md` → Genera `.context/SRS/non-functional-specs.md`
-3. Usa `srs-architecture-specs.md` → Genera `.context/SRS/architecture-specs.md`
-4. Usa `srs-api-contracts.md` → Genera `.context/SRS/api-contracts.yaml`
-
----
-
-#### **🔹 FASES ASINCRÓNICAS** (iterativas, por sprint/épica)
-
-#### **Paso 4: Fase 3 - Specification (PBI)**
-
-1. Usa `pbi-product-backlog.md` → Genera:
-   - `.context/PBI/epic-tree.md`
-   - `.context/PBI/epics/EPIC-XXX/epic.md` (por cada épica)
-   - `.context/PBI/epics/EPIC-XXX/stories/STORY-XXX/story.md` (por cada story)
-
-#### **Paso 5: Fase 4 - Shift-Left Testing (por cada épica)**
-
-1. Usa `feature-test-plan.md` → Genera `.context/PBI/epics/EPIC-XXX/feature-test-plan.md`
-
-**Por cada story de la épica:**
-2. Usa `story-test-cases.md` → Genera `.context/PBI/epics/EPIC-XXX/stories/STORY-XXX/test-cases.md`
-
-#### **Paso 6: Fase 5 - Planning (por cada épica)**
-
-1. Usa `feature-implementation-plan.md` → Genera `.context/PBI/epics/EPIC-XXX/feature-implementation-plan.md`
-
-**Por cada story de la épica:**
-2. Usa `story-implementation-plan.md` → Genera `.context/PBI/epics/EPIC-XXX/stories/STORY-XXX/implementation-plan.md`
-
-#### **Paso 7: Fase 6 - Implementation**
-
-❌ **NO hay prompts para esta fase**
-
-La IA implementa código siguiendo:
-- `.context/PBI/epics/EPIC-XXX/stories/STORY-XXX/implementation-plan.md` (de Fase 5)
-- `.context/guidelines/implementation-workflow.md`
-- `.context/guidelines/code-standards.md`
-- `.context/guidelines/error-handling.md`
-- `.context/guidelines/mcp-usage-tips.md`
-
-#### **Paso 8: Fase 7 - Code Review**
-
-❌ **NO hay prompts para esta fase**
-
-El reviewer verifica:
-- Adherencia a `.context/guidelines/code-standards.md`
-- Tests completos
-- Documentation actualizada
-
-#### **Paso 9: Fase 8 - Test Automation Engineering (TAE)**
-
-**Una sola vez para todo el proyecto:**
-
-1. Usa `test-strategy.md` → Genera `.context/guidelines/tae/test-strategy.md`
-   - Input: PRD completo, SRS completo, PBI epic-tree
-   - Define estrategia de testing: scope, niveles, componentes KATA, execution strategy
-
-2. Usa `kata-implementation-plan.md` → Genera `.context/guidelines/tae/kata-implementation-plan.md`
-   - Input: Test Strategy, PBI completo, SRS Architecture
-   - Define roadmap de implementación: componentes API/UI, ATCs por componente, priorización
-
-3. Usa `automation-standards.md` → Genera `.context/guidelines/tae/automation-standards.md`
-   - Input: Test Strategy, KATA Architecture docs
-   - Define estándares: naming conventions, code structure, assertions guidelines, code review checklist
-
-**Archivos de referencia (ya completos en `.context/guidelines/tae/`):**
-- `kata-architecture.md` - Documentación completa de KATA adaptada al proyecto
-- `test-data-management.md` - Estrategias de gestión de datos de prueba
-- `tms-integration.md` - Integración con Xray Cloud o Jira Direct
-- `ci-cd-integration.md` - Configuración de GitHub Actions para tests
-
-**Plantillas (llenar conforme se implementa):**
-- `component-catalog.md` - Catálogo de componentes implementados
-- `atc-registry.md` - Registro de ATCs con trazabilidad a Jira
+```
+Fase 4 (Specification: Product Backlog)
+    ↓
+Fase 5 (Shift-Left Testing)
+    ↓
+Fase 6 (Planning)
+    ↓
+Fase 7 (Implementation + Unit Tests)
+    ↓
+Fase 8 (Code Review)
+    ↓
+Fase 9 (Deployment Staging)
+    ↓
+Fase 10 (Exploratory Testing)
+    ↓
+Fase 11 (Test Documentation)
+    ↓
+Fase 12 (Test Automation)
+    ↓
+Fase 13 (Production Deployment)
+    ↓
+Fase 14 (Shift-Right Testing - continuo)
+```
 
 ---
 
-## ⚙️ TIPS DE USO
+## NOMENCLATURA DE CARPETAS (PBI)
+
+**IMPORTANTE:** Nomenclatura estandar para epicas y stories en `.context/PBI/`
+
+### Epicas
+
+**Formato:** `EPIC-{PROJECT_KEY}-{NUMERO}-{nombre-descriptivo}/`
+
+**Componentes:**
+
+- `{PROJECT_KEY}`: Codigo del proyecto en Jira (ej: MYM, UPEX) - MAYUSCULAS
+- `{NUMERO}`: ID numerico de Jira sin ceros a la izquierda (ej: 2, 13, 28)
+- `{nombre-descriptivo}`: 2-4 palabras en kebab-case, minusculas
+
+**Ejemplos validos:**
+
+- `EPIC-MYM-2-user-authentication-profiles/`
+- `EPIC-MYM-13-mentor-discovery-search/`
+- `EPIC-UPEX-45-payment-processing/`
+
+### Stories
+
+**Formato:** `STORY-{PROJECT_KEY}-{NUMERO}-{nombre-descriptivo}/`
+(Mismas reglas que epicas)
+
+**Ejemplos validos:**
+
+- `STORY-MYM-3-user-signup-email/`
+- `STORY-MYM-14-view-all-mentors/`
+
+---
+
+## TIPS DE USO
 
 ### **Contexto Acumulativo**
 
-Los prompts están diseñados para funcionar en cascada:
+Los prompts estan disenados para funcionar en cascada:
+
 - Cada prompt pide como input el output de prompts anteriores
 - Siempre pega el contenido de los archivos generados previamente cuando el prompt lo solicite
 
 ### **Placeholders a Reemplazar**
 
 Cuando veas:
+
 - `[usar archivo.md]` → Copia y pega el contenido completo del archivo
-- `[especificar X]` → Reemplaza con tu valor específico
-- `[listar Y]` → Lista los elementos solicitados
+- `{PROJECT_KEY}` → Codigo del proyecto en Jira (ej: MYM, UPEX)
+- `{N}` → Numero de issue (ej: 13, 456)
+- `{nombre}` → Nombre descriptivo en kebab-case
+- `[especificar X]` → Reemplaza con tu valor especifico
 
-### **Iteración**
+### **Herramientas Complementarias (MCP)**
 
-- Si la IA genera algo que no te gusta, puedes pedirle que lo refine
-- Puedes agregar contexto adicional entre corchetes en el prompt
-- Los prompts son templates, no reglas absolutas
-
-### **Herramientas Complementarias**
-
-- **Supabase MCP:** Para obtener schema real de DB (no usar SQL estático en docs)
-- **Atlassian MCP:** Para sincronizar PBI con Jira después de generarlos
-- **Mermaid Live Editor:** Para visualizar/editar diagramas generados
+- **Supabase MCP:** Para obtener schema real de DB (NO hardcodear SQL en docs)
+- **Atlassian MCP:** Para crear epicas/stories en Jira PRIMERO (flujo Jira-First)
+- **Context7 MCP:** Para consultar docs oficiales actualizadas (Next.js, React, Supabase)
+- **Playwright MCP:** Para exploratory testing automatizado
 
 ---
 
-## 🚨 IMPORTANTE
+## IMPORTANTE
 
 ### **NO hacer:**
-- ❌ Modificar los prompts sin entender su propósito
-- ❌ Saltarse fases (cada fase depende de la anterior)
-- ❌ Usar SQL estático en documentación (siempre usar Supabase MCP)
 
-### **SÍ hacer:**
-- ✅ Seguir el orden secuencial de fases
-- ✅ Pegar contexto completo cuando el prompt lo solicite
-- ✅ Revisar y refinar outputs de la IA
-- ✅ Mantener consistencia en naming (IDs de épicas/stories)
+- No modificar los prompts sin entender su proposito
+- No saltarse fases (cada fase depende de la anterior)
+- No usar SQL estatico en documentacion (siempre usar Supabase MCP)
+- No crear epicas/stories localmente primero (usar flujo Jira-First con MCP)
+- No usar nomenclatura inconsistente en carpetas PBI
+- No automatizar tests sin validacion manual previa (Fase 10 antes de Fase 12)
+- No crear unit tests en Fase 12 (van en Fase 7 durante implementacion)
+
+### **SI hacer:**
+
+- Seguir el orden secuencial de fases (1 → 2 → 3 → ... → 14)
+- Pegar contexto completo cuando el prompt lo solicite
+- Revisar y refinar outputs de la IA
+- Usar flujo Jira-First en Fase 4 (crear en Jira → luego local)
+- Seguir nomenclatura estandar (EPIC-{PROJECT_KEY}-{NUM}-{nombre})
+- Trabajar de forma incremental (epica por epica) para optimizar tokens
+- Backend antes que Frontend (Fase 3: Infrastructure)
+- Testing manual antes de automatizar (Fase 10 antes de Fase 12)
+- Unit tests durante implementacion (Fase 7)
 
 ---
 
-## 📁 ESTRUCTURA DE SALIDA ESPERADA
+## ESTRUCTURA DE SALIDA ESPERADA
 
-Después de usar todos los prompts, tu directorio `.context/` debe verse así:
+Despues de usar todos los prompts, tu directorio `.context/` debe verse asi:
 
 ```
 .context/
@@ -238,58 +380,89 @@ Después de usar todos los prompts, tu directorio `.context/` debe verse así:
 │   ├── architecture-specs.md
 │   └── api-contracts.yaml
 │
-├── PBI/                           [Fases 3-5]
+├── infrastructure/                [Fase 3]
+│   ├── backend-setup.md
+│   ├── frontend-setup.md
+│   └── env-config.md
+│
+├── PBI/                           [Fases 4-6]
 │   ├── epic-tree.md
 │   └── epics/
 │       └── EPIC-XXX-nombre/
-│           ├── epic.md                     [Fase 3]
-│           ├── feature-test-plan.md        [Fase 4]
-│           ├── feature-implementation-plan.md [Fase 5]
+│           ├── epic.md                     [Fase 4]
+│           ├── feature-test-plan.md        [Fase 5]
+│           ├── feature-implementation-plan.md [Fase 6]
 │           └── stories/
 │               └── STORY-XXX-nombre/
-│                   ├── story.md            [Fase 3]
-│                   ├── test-cases.md       [Fase 4]
-│                   └── implementation-plan.md [Fase 5]
+│                   ├── story.md            [Fase 4]
+│                   ├── test-cases.md       [Fase 5]
+│                   └── implementation-plan.md [Fase 6]
 │
-└── guidelines/                    [Fases 6-7-8 - Reference material]
+├── deployment/                    [Fases 9, 13]
+│   ├── staging/
+│   │   ├── ci-cd-config.yaml
+│   │   ├── environment-vars.md
+│   │   └── deployment-log.md
+│   └── production/
+│       ├── pre-deploy-checklist.md
+│       ├── deployment-log.md
+│       └── rollback-procedures.md
+│
+├── testing/                       [Fases 10-12, 14]
+│   ├── exploratory/
+│   │   ├── smoke-tests.md
+│   │   ├── session-notes/
+│   │   └── bug-reports/
+│   ├── documentation/
+│   │   └── test-cases/
+│   └── shift-right/
+│       ├── monitoring-config.md
+│       ├── smoke-tests-automated.md
+│       └── incident-reports/
+│
+└── guidelines/                    [Reference material]
     ├── implementation-workflow.md
     ├── code-standards.md
     ├── error-handling.md
     ├── context-loading.md
     ├── mcp-usage-tips.md
     │
-    └── tae/                       [Fase 8]
+    └── TAE/                       [Fase 12]
         ├── README.md
         ├── test-strategy.md
         ├── kata-architecture.md
-        ├── kata-implementation-plan.md
-        ├── component-catalog.md
-        ├── atc-registry.md
         ├── automation-standards.md
-        ├── test-data-management.md
-        ├── tms-integration.md
-        └── ci-cd-integration.md
+        └── ...
 ```
 
 ---
 
-## 🔗 RECURSOS ADICIONALES
+## ESTADISTICAS
 
-- **Blueprint completo:** `docs/ai-driven-software-project-blueprint.md`
-- **KATA Architecture (TAE):** `docs/kata-test-architecture.md`
-- **Guidelines para IA:** `.context/guidelines/`
+- **Fases totales:** 14 (3 sincronicas + 11 asincronicas)
+- **Prompts totales:** 36 archivos
+- **Workflows de sesion:** 2 (us-dev-workflow.md, us-qa-workflow.md)
+- **Utilidades standalone:** 2 (git-flow.md, git-conflict-fix.md)
 
 ---
 
-## 📞 SOPORTE
+## RECURSOS ADICIONALES
 
-Si tienes dudas sobre cómo usar estos prompts:
-1. Lee el Blueprint completo en `docs/`
+- **Guidelines para IA:** `.context/guidelines/`
+- **KATA Architecture (TAE):** `.context/guidelines/TAE/`
+
+---
+
+## SOPORTE
+
+Si tienes dudas sobre como usar estos prompts:
+
+1. Revisa el README.md de cada fase en `.prompts/fase-X-nombre/README.md`
 2. Consulta los ejemplos en cada prompt
 3. Experimenta con prompts individuales primero
 
 ---
 
-**Versión:** 3.0 (8 Fases: Sincrónicas + Asincrónicas)
-**Última actualización:** 2025-10-29
+**Version:** 5.0 (14 Fases: 3 Sincronicas + 11 Asincronicas)
+**Ultima actualizacion:** 2025-12-18
 **Autor:** UPEX Galaxy - DOJO AI-Powered Quality Engineer
